@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-arm-task"
+description = "Enables the arm_task command without any pre-configured scope."
+commands.allow = ["arm_task"]
+
+[[permission]]
+identifier = "deny-arm-task"
+description = "Denies the arm_task command without any pre-configured scope."
+commands.deny = ["arm_task"]

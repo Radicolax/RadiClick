@@ -1,0 +1,13 @@
+<svg width="1024" height="1024" viewBox="0 0 1024 1024" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+ <linearGradient id="b" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#41bdff"/><stop offset=".49" stop-color="#0a82ff"/><stop offset="1" stop-color="#0049c2"/></linearGradient>
+ <linearGradient id="glass" x2="0" y2="1"><stop stop-color="#f3ffff" stop-opacity=".9"/><stop offset=".5" stop-color="#a7f4ff" stop-opacity=".15"/><stop offset="1" stop-color="#a7e4ff" stop-opacity=".65"/></linearGradient>
+ </defs>
+ <rect x="8" y="8" width="1008" height="1008" rx="234" fill="url(#b)" stroke="url(#glass)" stroke-width="16"/>
+ <circle cx="474" cy="454" r="309" fill="#fff" fill-opacity=".095" stroke="url(#glass)" stroke-width="14"/>
+ <g stroke="white" fill="none" stroke-width="62" stroke-linecap="round" stroke-linejoin="round">
+ <path d="M469 764A310 310 0 1 1 782 450"/><path d="M474 267V454L345 529"/>
+ </g>
+ <path fill="#00489f" opacity=".3" d="M535 511L897 671L751 705L845 835L768 887L674 755L592 876Z"/>
+ <path d="M546 490L876 636L730 675L826 808L763 852L667 717L596 837Z" fill="white" stroke="white" stroke-width="18" stroke-linejoin="round"/>
+</svg>

@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>RadiClick 双端交互原型</title>
+<style>
+:root{font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;color:#1d1d1f;--accent:#0066cc;--ink:#1d1d1f;--secondary:#616779;--line:#dce0eb;--mist:#f3f3fb;--pale:#e6f1ff;--ok:#087353;--warn:#994414;--error:#bc3039;--round:12px;--num:"SF Pro Display","Segoe UI",Arial,sans-serif;font-synthesis:none}
+*{box-sizing:border-box}body,h1,h2,p{margin:0}body{background:#edeef7;min-height:100vh}button,input,select{font:inherit;color:inherit}button,select,input[type="date"]{cursor:pointer}button{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:none;border:none;border-radius:9px;padding:7px 11px;transition:color .14s,background .14s,box-shadow .14s}button:hover:not(:disabled){background:#e9e9f6}button:active:not(:disabled){transform:translateY(1px)}button:disabled{cursor:default;color:#7c8193;background:#edeef4;box-shadow:none}button:focus-visible,input:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:3px solid #2189eb;outline-offset:3px}svg{width:18px;height:18px;flex:none;stroke:currentColor;stroke-linecap:round;stroke-linejoin:round;fill:none;stroke-width:1.8}b,strong{font-weight:600}button,select{font-weight:500}small,.small{font-size:12px;color:var(--secondary)}[hidden]{display:none!important}.row,.spread,.brand,.seg,.tb,.state,.clock,.date,.foot,.sys,.tool,.coords{display:flex;align-items:center}.spread{justify-content:space-between;gap:8px}.center{display:grid;place-items:center}.nums{font-variant-numeric:tabular-nums;font-family:var(--num)}.muted{color:var(--secondary)}.accent{color:var(--accent)}.svgdefs{position:absolute;width:0;height:0}.mark{height:31px;width:31px;stroke:none;filter:drop-shadow(0 2px 2px #25224019)}.brand{gap:10px;white-space:nowrap;font-size:15px;font-weight:600}.brand span{color:var(--secondary);font-size:13px;font-weight:400;border-left:1px solid #c7c9db;padding-left:12px;margin-left:2px}.stage{background:radial-gradient(ellipse at 1% 6%,#f9fbff 0%,transparent 50%),radial-gradient(ellipse at 110% 95%,#dadcf8,transparent 53%),linear-gradient(122deg,#e1e6f5,#f6f6fb 56%,#e6e7f5);min-height:100svh;display:flex;flex-direction:column;align-items:center;padding:21px 28px 18px;gap:20px}.lab{width:100%;display:grid;grid-template-columns:1fr auto 1fr;align-items:center}.seg{background:#e9ebf5;border-radius:10px;padding:3px;gap:2px}.seg button{color:var(--secondary);font-size:13px;border-radius:8px;min-height:31px;padding:5px 14px}.seg button[aria-pressed="true"]{color:var(--ink);background:white;box-shadow:0 1px 5px #30376022;font-weight:600}.seg button svg{width:14px;height:14px;fill:currentColor;stroke:none}.sys{justify-self:center;background:#dee1eeaa;border:1px solid #d6d9e7}.labtools{justify-self:end;gap:6px}.labtools button,.tool button{font-size:13px;white-space:nowrap}.labtools svg,.tool svg{height:16px;width:16px}.demo-zone{display:flex;justify-content:center;align-items:center;width:100%;flex:1}.app{width:420px;max-width:100%;background:#fff;border-radius:17px;overflow:hidden;box-shadow:0 0 0 1px #282c461f,0 28px 65px -20px #19285948,0 8px 18px -6px #22204821;position:relative}.tb{height:38px;position:relative;justify-content:center;font-size:13px;user-select:none;color:#43465b}.lights{position:absolute;left:10px;gap:0;display:flex}.lights button,.lights span{height:23px;width:20px;display:grid;place-items:center;padding:0;margin:0;font:12px/1 Arial}.lights i{display:grid;place-items:center;border-radius:50%;height:12px;width:12px;font-style:normal;color:transparent;box-shadow:inset 0 0 0 .6px #0002}.lights button:hover i{color:#421d14}.lights button:nth-child(1) i{background:#ff6059}.lights button:nth-child(2) i{background:#febd30}.lights span i{background:#dedee2}.lights button:hover:not(:disabled){background:transparent}.winctl,.winlogo{display:none}.win .app,.app.win{border-radius:9px;--round:8px}.win .tb{background:#f8f9fd;padding-left:13px;justify-content:flex-start;gap:8px;height:38px;font-size:12px}.win .lights{display:none}.win .winlogo{display:flex;height:17px;width:17px}.win .winctl{display:flex;position:absolute;right:0;height:100%;align-items:center}.winctl button,.winctl span{border-radius:0;height:100%;padding:0;width:43px;font:16px Arial;display:grid;place-items:center}.winctl span{color:#adb1c2}.winctl button:last-child:hover{background:#c42b1c;color:white}.main{padding:12px 26px 23px}.headline{font-size:23px;font-weight:650;line-height:32px;letter-spacing:-.6px}.state{font-size:12px;color:var(--secondary);gap:6px;padding:4px 9px;background:#f3f4f8;border-radius:20px;font-weight:500}.state:before{content:"";width:6px;height:6px;background:#888da2;border-radius:50%}.state[data-tone=ok]{color:var(--ok);background:#e9f7f2}.state[data-tone=go]{color:var(--accent);background:var(--pale)}.state[data-tone=warn]{color:var(--warn);background:#fff1de}.state[data-tone=ok]:before,.state[data-tone=go]:before,.state[data-tone=warn]:before{background:currentColor}.label{font-weight:600;font-size:14px;display:flex;align-items:center;gap:7px}.label svg{height:17px;width:17px;color:#646983}.when{margin:22px 0 10px}.date{gap:5px}.date button{height:30px;padding:4px 11px;border-radius:7px;color:#50556c;font-size:13px}.date button[aria-pressed=true]{background:var(--pale);color:var(--accent);font-weight:600}.date svg{width:16px;height:16px}.date #custom{padding:3px 7px;gap:5px}.clock{background:#f5f5fc;border:1px solid #e5e5f3;justify-content:space-evenly;border-radius:var(--round);padding:12px 8px 11px;gap:0}.box{display:grid;justify-items:center;align-items:center;gap:1px;min-width:0;flex:1}.clock input,.bignum{font:550 46px/1.14 var(--num);text-align:center;letter-spacing:-1.5px;font-variant-numeric:tabular-nums}.clock input{width:min(90px,100%);min-width:0;border:1px solid transparent;padding:0 2px;background:transparent;outline:none;border-radius:8px;height:56px;caret-color:var(--accent)}.clock input:hover{background:#fff}.clock input:focus{color:var(--accent);background:white;border-color:#7c74e9;box-shadow:0 0 0 3px #0066cc1a}.box small{font-weight:500;color:#666a86;font-size:12px}.sep{display:grid;gap:9px;align-self:center;margin-top:-19px}.sep:after,.sep:before{content:"";display:block;border-radius:50%;background:#9ca1b9;width:5px;height:5px}.nowline{margin:8px 0 22px;font-size:12px;color:var(--secondary)}.todayText{white-space:nowrap}.nowline .nums{font-size:13px;margin-left:4px}.posTitle{margin-bottom:10px}.target{border:1px dashed #c8cbe2;border-radius:var(--round);height:70px;padding:0 13px 0 15px;display:flex;align-items:center;gap:11px}.target.chosen{border:1px solid var(--line)}.target .posico{display:grid;place-items:center;width:35px;height:35px;background:#f2f1ff;border-radius:10px;flex:none;color:var(--accent)}.posico svg{height:21px;width:21px}.desc{flex:1;min-width:0}.desc strong{display:block;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.desc small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.desc .nums{font-size:16px;letter-spacing:.1px}.pick,.lightbtn{border:1px solid #dcd9ff;color:var(--accent);background:#f5f4ff;min-height:34px;padding:6px 12px;border-radius:8px;font-weight:600;font-size:13px}.pick:hover:not(:disabled),.lightbtn:hover:not(:disabled){background:#e5e3fe}.hint{display:flex;align-items:center;gap:6px;color:var(--secondary);font-size:12px;margin:15px 0 10px;min-height:22px}.hint svg{height:15px;width:15px}.hint.error{color:var(--error)}.hint button{padding:2px 4px;color:var(--accent);text-decoration:underline;flex:none}.primary,.secondary{width:100%;height:45px;color:white;background:var(--accent);font-size:15px;font-weight:600;box-shadow:0 3px 6px #403e9f20;border-radius:10px}.primary:hover:not(:disabled){background:#0054ae}.secondary{background:white;border:1px solid #cfd2e3;color:#343a51;box-shadow:0 1px 3px #27274612}.win .primary,.win .secondary,.win .pick,.win .lightbtn,.win .date button{border-radius:6px}.waiting,.end{display:flex;flex-direction:column;justify-content:space-between;min-height:383px}.hero{text-align:center;margin:32px 0 28px}.hero p{font-size:14px;color:var(--secondary);margin-bottom:6px}.bignum{font-size:54px;color:var(--accent);letter-spacing:-1px;line-height:1.25}.bignum.wide{font-size:40px}.summary{border:1px solid var(--line);border-radius:var(--round);padding:0 15px;background:#fafaff}.summary .spread{padding:13px 0;font-weight:500;font-size:13px;flex-wrap:wrap}.summary .spread+.spread{border-top:1px solid #e5e7f1}.summary .muted{font-weight:400}.hero.result{margin:19px 0}.hero.result h2{font-size:21px;margin:9px auto 5px}.hero.result p{font-size:13px;max-width:310px;margin:0 auto;line-height:1.65}.sign{display:grid;place-items:center;color:var(--ok);margin:auto;border-radius:50%;width:46px;height:46px;background:#e4f7ef}.sign svg{height:26px;width:26px}.sign.warn{background:#fff2e0;color:var(--warn)}.end .primary{margin-top:22px}.tool,.foot{justify-content:center;flex-wrap:wrap;gap:9px}.tool{margin-bottom:10px}.tool button,.tool select{border:1px solid #ced1e2;background:#ffffffa8;padding:8px 13px;border-radius:9px;min-height:37px}.tool select{font-size:13px;padding:6px 8px}.foot{line-height:1.6;text-align:center;color:#5a6177;font-size:12px}.foot svg{height:14px;width:14px}.sheet{display:grid;place-items:center;position:absolute;background:#14173540;inset:0;z-index:12;padding:18px}.panel{background:white;border-radius:15px;padding:21px;max-width:328px;width:100%;box-shadow:0 12px 40px #0a0e3529}.panel h2{font-size:17px;margin-bottom:9px}.panel p{font-size:13px;line-height:1.7;color:#52576b;white-space:pre-wrap}.panel .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.panel .actions button{font-size:13px;min-height:36px;font-weight:500}.panel .actions .primary{width:auto;height:36px;padding:6px 14px}.panel input{border:1px solid #bfc4da;padding:9px;border-radius:9px;margin-top:12px;width:100%;color:var(--ink);background:#fafaff}.mini{display:grid;justify-items:center;gap:15px}.mini .mark{height:46px;width:46px}.mini .restore{box-shadow:0 4px 16px #22214c18;padding:14px 23px;background:white;border-radius:12px;font-weight:600;font-size:15px}.mini p{text-align:center;color:var(--secondary)}.mini .small{display:block;margin-top:5px}.desktop{position:fixed;inset:0;overflow:hidden;z-index:20;background:linear-gradient(125deg,#bcd9f3,#8d98de 42%,#475fae 90%);display:grid;place-items:center;isolation:isolate}.wall{position:absolute;width:100%;height:100%;inset:0;z-index:-1;stroke:none}.deskbar{position:absolute;left:0;top:0;width:100%;background:#f3f5ffbb;height:30px;font-size:12px;padding:0 18px}.fake{width:min(62vw,660px);height:min(60vh,410px);background:white;border-radius:14px;box-shadow:0 14px 75px #16245952;overflow:hidden}.fakeTop{padding:12px 17px;color:#666a87;font-size:13px;border-bottom:1px solid var(--line)}.fake .playarea{display:grid;place-content:center;text-align:center;gap:10px;height:calc(100% - 45px)}.fake .playarea h2{font-size:22px}.fake .playarea span{align-self:center;justify-self:center;min-width:138px;margin-top:9px;background:var(--accent);padding:11px 18px;border-radius:9px;color:white}.glass{position:absolute;inset:0;z-index:1;cursor:crosshair;touch-action:none;background:#15203c19;outline:none!important;user-select:none}.help{position:absolute;top:46px;left:50%;transform:translateX(-50%);padding:9px 17px;color:white;background:#161e3bf2;box-shadow:0 5px 10px #17204c20;border-radius:10px;display:flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;font-size:13px;z-index:2}.help button{color:white;font-size:12px;padding:3px 7px;background:#fff2;border:1px solid #fff5;border-radius:5px}.help button:hover:not(:disabled){background:#ffffff38}.guideX,.guideY,.pointer,.tip{position:absolute;pointer-events:none;z-index:3}.guideX,.guideY{background:#ffffffb0;box-shadow:0 0 2px #232668aa}.guideX{height:1px;width:100%;left:0}.guideY{width:1px;height:100%;top:0}.pointer{width:24px;height:24px;border-radius:50%;border:2px solid white;box-shadow:0 0 0 1px #0066cc,0 0 0 4px #0066cc44;transform:translate(-50%,-50%)}.tip{color:white;background:#161e3bf2;border-radius:7px;padding:6px 9px;font-size:13px}.noMotion *{transition:none}.sr{width:1px;height:1px;overflow:hidden;position:absolute;clip-path:inset(50%)}.test{width:min(760px,100%);border-radius:18px;background:white;box-shadow:0 14px 50px #3138731c;padding:24px}.test h2{font-size:21px;margin:0}.test p{font-size:13px;color:var(--secondary);margin:10px 0}.testarea{display:grid;place-items:center;height:265px;border-radius:14px;background:radial-gradient(#d6d6e9 1px,transparent 1.2px) 0 0/16px 16px,#f8f9ff;border:1px solid var(--line);position:relative;margin:18px 0}.testarea .primary{width:154px;height:52px}.counts{gap:12px;display:flex;flex-wrap:wrap;justify-content:space-between;font-size:13px}.counts b{font:600 22px var(--num);color:var(--accent);margin-left:6px}.test pre{padding:14px;background:var(--mist);font-size:12px;white-space:pre-wrap;overflow:auto;height:115px;border-radius:10px;line-height:1.8;font-family:ui-monospace,monospace}.test .lightbtn{font-size:12px}.test .spread{flex-wrap:wrap}
+@media(max-width:660px){.stage{padding:13px 12px 17px;gap:16px}.lab{grid-template-columns:1fr auto;row-gap:12px}.sys{grid-row:2;grid-column:1/3}.brand{font-size:14px;gap:7px}.brand span{font-size:12px;padding-left:8px}.labtools{gap:0}.labtools button{font-size:12px;padding:7px}.main{padding:10px 19px 20px}.clock input{font-size:40px}.headline{font-size:21px}.target{padding:0 10px;gap:8px}.target .posico{width:30px;height:30px}.pick{padding:6px 10px}.date button{padding:4px 8px}.hint{font-size:12px}.hint svg{width:13px}.bignum{font-size:46px}.help{padding:8px;gap:6px;font-size:12px}.fake{width:83vw;height:54vh}.deskbar{padding:0 11px}.test{padding:15px}.testarea{height:210px}.tool{gap:7px}.foot{gap:5px}.foot svg{display:none}.labtools svg{width:14px}.hero p{max-width:290px}.bignum.wide{font-size:33px}.desc .nums{font-size:14px}}@media(max-width:365px){.brand span,.posico,.target .posico{display:none}.main{padding:9px 14px 17px}.clock input{font-size:36px}.small,.hint,.foot{font-size:11px}.date{gap:1px}.fake .playarea p{font-size:12px}.help svg{display:none}.bignum.wide{font-size:28px}.labtools button{font-size:12px}.tool button,.tool select{font-size:12px;padding:6px}.label{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+ :root{--round:16px;--ok:#0066cc}.stage{background:radial-gradient(ellipse at 20% 25%,#e1effd,transparent 64%),linear-gradient(140deg,#fafafa,#e5ebf1)}.app{border-radius:22px;box-shadow:0 22px 70px #1c355026,0 1px 4px #16335022;background:#fcfcfd}.seg,.help{border-radius:24px;background:#e8edf3ae;backdrop-filter:blur(18px) saturate(125%);-webkit-backdrop-filter:blur(18px) saturate(125%);box-shadow:inset 0 1px #ffffffcc,0 1px 3px #23385019}.seg button,.primary,.secondary,.pick,.lightbtn,.win .primary,.win .secondary,.win .pick{border-radius:25px}.help,.tip{background:#1d283dcc}.clock,.summary,.test pre{background:#f3f5f7;border-color:#e7eaee}.state[data-tone=ok],.pick,.lightbtn,.target .posico{background:#eaf3ff;border-color:transparent;color:var(--accent)}.when{margin:13px 0 8px}.switch{margin:15px 0 0}.switch button{flex:1}.nowline{margin-bottom:14px}.ptrow{border-bottom:1px solid #e8eaed;display:flex;align-items:center;gap:4px;padding:7px 0}.ptrow span{flex:1;font-size:13px;font-variant-numeric:tabular-nums}.ptrow button{padding:5px 8px;color:var(--accent)}#points{max-height:166px;overflow:auto;margin-bottom:10px}#gap{border:1px solid #ccc;border-radius:8px;width:72px;padding:6px;text-align:center}.posTitle .seg button{padding:4px 13px}.when .label,.date button{white-space:nowrap}.help{color:white}.waiting .summary{max-height:230px;overflow:auto}@media(prefers-reduced-transparency:reduce),(prefers-contrast:more){.seg{background:#e4e8ee;backdrop-filter:none}.help,.tip{background:#192537;backdrop-filter:none}}@media(max-width:480px){.brand span{display:none}.ptrow button{padding:4px}.labtools{gap:0}}
+</style>
+</head>
+<body>
+<svg class="svgdefs" xmlns="http://www.w3.org/2000/svg"><defs>
+<linearGradient id="lg" x1="0" x2=".85" y1="0" y2="1"><stop stop-color="#62b8ff"/><stop offset="1" stop-color="#0066cc"/></linearGradient>
+<symbol id="logo" viewBox="0 0 32 32"><rect width="32" height="32" rx="9" fill="url(#lg)"/><g stroke="white" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22.9 13A8.9 8.9 0 1 0 13 23.5"/><path d="M14.6 9.4v5.3L11.3 17"/></g><path fill="white" d="M17 15.4l10.2 4.4-4.1 1.5 2.8 4.3-2.1 1.3-2.8-4.3-2.8 3z"/></symbol>
+<symbol id="aim" viewBox="0 0 24 24"><circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="2"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/></symbol>
+<symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+<symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 6.5v5.7l3.8 2.1"/></symbol>
+<symbol id="cal" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-13 5h3m3 0h2"/></symbol>
+<symbol id="mouse" viewBox="0 0 24 24"><rect x="5.5" y="2" width="13" height="20" rx="6.5"/><path d="M12 2v7.5M6 9.5h12"/><path fill="currentColor" stroke="none" d="M11 3.5C8.5 4 7 5.6 7 8.5h4Z"/></symbol>
+<symbol id="info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5m0-9v.3"/></symbol>
+<symbol id="play" viewBox="0 0 24 24"><path d="M6 4.8q0-1.5 1.4-.7l12 7.1q1.4.8 0 1.6l-12 7.1q-1.4.8-1.4-.7Z" fill="currentColor" stroke="none"/></symbol>
+<symbol id="check" viewBox="0 0 24 24"><path d="m4 12 5.2 5.2L20 6.5" stroke-width="2.4"/></symbol>
+<symbol id="stop" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/></symbol>
+<symbol id="screen" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="13" rx="2"/><path d="M12 17v4m-5 0h10"/></symbol>
+<symbol id="protect" viewBox="0 0 24 24"><path d="M12 2 4 5v6q0 6 8 11 8-5 8-11V5Z"/><path d="m9 12 2 2 4-4"/></symbol>
+</defs></svg>
+<div class="stage" id="stage">
+<header class="lab"><div class="brand"><svg class="mark"><use href="#logo"/></svg>RadiClick<span>交互原型</span></div>
+<div class="seg sys" aria-label="选择预览平台"><button id="mac" aria-pressed="true">macOS</button><button id="win" aria-pressed="false">Windows</button></div>
+<div class="row labtools"><button id="testbtn"><svg><use href="#screen"/></svg>点击靶场</button><button id="resetbtn"><svg><use href="#reset"/></svg>重置</button></div></header>
+<section class="demo-zone" id="zone">
+<article class="app" id="app">
+<div class="tb"><div class="lights"><button class="closeWin" aria-label="关闭"><i>×</i></button><button class="miniWin" aria-label="最小化"><i>−</i></button><span><i></i></span></div><svg class="winlogo mark"><use href="#logo"/></svg><b>RadiClick</b><div class="winctl"><button class="miniWin" aria-label="最小化">–</button><span>□</span><button class="closeWin" aria-label="关闭">×</button></div></div>
+<div class="main" id="main">
+<div class="spread"><h1 class="headline">定时点击</h1><span class="state" id="badge" role="status">待设置</span></div>
+<div id="edit">
+<div class="seg switch"><button id="at">指定时刻</button><button id="after">倒计时</button></div><div class="spread when"><div class="label"><svg><use href="#clock"/></svg><span id="timeLabel">执行时间</span></div><div id="dates" class="date"><button id="today" aria-pressed="true">今天</button><button id="tomorrow" aria-pressed="false">明天</button><button id="custom" aria-pressed="false" title="选择日期" aria-label="选择日期"><svg><use href="#cal"/></svg><span></span></button></div></div>
+<div class="clock">
+<label class="box"><input id="hh" inputmode="numeric" maxlength="2" aria-label="小时" value="14" autocomplete="off"><small>时</small></label><span class="sep"></span>
+<label class="box"><input id="mm" inputmode="numeric" maxlength="2" aria-label="分钟" value="00" autocomplete="off"><small>分</small></label><span class="sep"></span>
+<label class="box"><input id="ss" inputmode="numeric" maxlength="2" aria-label="秒" value="00" autocomplete="off"><small>秒</small></label>
+</div>
+<div class="spread nowline"><span id="dtext" class="todayText"></span><span>当前时间 <span class="nums" id="now"></span></span></div>
+<div class="spread posTitle"><div class="label"><svg><use href="#mouse"/></svg>点击位置</div><div class="seg"><button id="one">单点</button><button id="many">多点</button></div></div>
+<div class="target" id="target"><div class="posico"><svg><use href="#aim"/></svg></div><div class="desc"><strong id="xy">尚未选择</strong><small id="targetName">在屏幕上选择一个点</small></div><button class="pick" id="pick">选取位置</button></div>
+<div id="multi" hidden><div id="points"></div><div class="spread"><button class="pick" id="add">＋ 添加位置</button><label>间隔 <input id="gap" type="number" value="300" min="100" max="60000"> 毫秒</label></div></div><div class="hint" id="hint" aria-live="polite"><svg><use href="#info"/></svg><span id="hintText"></span><button id="roll" hidden>改到明天</button></div>
+<button class="primary" id="start" disabled><svg><use href="#play"/></svg><span id="startLabel">开始定时</span></button></div>
+<div class="waiting" id="waiting" hidden><div class="hero"><p><span id="waitLabel">距离点击还有</span></p><div class="bignum" id="remaining" role="timer">00:00:05</div></div>
+<div class="summary" id="runningInfo"></div><div><div class="hint"><svg><use href="#info"/></svg>可以最小化。请保持屏幕解锁、目标可见。</div><button id="cancel" class="secondary"><svg><use href="#stop"/></svg>取消定时</button></div></div>
+<div class="end" id="end" hidden><div class="hero result"><div class="sign" id="sign"></div><h2 id="resultTitle"></h2><p id="reason"></p></div><div class="summary" id="resultInfo"></div><button id="again" class="primary">重新设置</button></div></div>
+<div class="sheet" id="sheet" hidden><section class="panel" role="dialog" aria-modal="true" aria-labelledby="panelTitle"><h2 id="panelTitle"></h2><p id="panelBody"></p><input type="date" id="calInput" aria-label="指定日期" hidden><div class="actions"><button id="back">返回</button><button id="confirm" class="primary">确定</button></div></section></div>
+</article>
+<div id="mini" class="mini" hidden><svg class="mark"><use href="#logo"/></svg><p id="miniText"></p><button id="restore" class="restore">恢复窗口</button></div>
+</section>
+<footer id="tools"><div class="tool"><button id="try"><svg class="accent"><use href="#play"/></svg>5 秒试跑</button><select id="scenario" aria-label="预览不同状态"><option value="">预览其他状态</option><option value="ready">已选位置</option><option value="running">等待执行</option><option value="permission">Mac 授权提示</option><option value="past">时间已过</option><option value="block">被其他窗口遮挡</option><option value="sleep">电脑休眠</option><option value="late">超过执行时间</option><option value="fail">发送失败</option><option value="sent">已发送</option></select></div><div class="foot"><svg><use href="#protect"/></svg>仅模拟交互，不会操作系统鼠标。可切换平台查看界面。</div></footer>
+<section class="test" id="test" hidden><div class="spread"><h2>点击靶场</h2><button id="leave" class="lightbtn">返回原型</button></div><p>用于调试未来的桌面程序。用它选中下方按钮，先确认选点没有触发计数，再核对执行时的按下、抬起和单击次数。这里也会记录手动操作。</p>
+<div class="testarea" id="testarea"><button class="primary" id="bull">测试按钮</button></div>
+<div class="counts"><span>按下<b id="downN">0</b></span><span>抬起<b id="upN">0</b></span><span>单击<b id="clickN">0</b></span><span>区域内脱靶<b id="missN">0</b></span><button class="lightbtn" id="clear">清零</button></div>
+<pre id="logs" aria-live="polite"></pre><small>只记录上方虚线点阵区域内的浏览器事件。时间为本机接收时间，屏幕坐标使用浏览器 CSS 单位。此处不能判断事件来源或系统级精度。</small></section>
+</div>
+<div class="desktop" id="desktop" hidden>
+<svg class="wall" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="wave" x1="0" x2=".9" y1=".4" y2=".8"><stop stop-color="#a4d8ed"/><stop offset=".6" stop-color="#b1a6e8"/><stop offset="1" stop-color="#657ccc"/></linearGradient></defs><path d="M-80 120C340 70 320 620 1250 320V850H-80Z" fill="url(#wave)"/><path d="M-80 720Q230 720 450 520T1250 80V850H-80Z" fill="#4451ad" opacity=".38"/><path d="M-80 420Q260 930 820 560T1300 280V900H-80Z" fill="#283970" opacity=".32"/></svg>
+<div class="deskbar spread"><b>模拟桌面</b><span>显示器 1　·　1920 × 1080</span></div>
+<div class="fake"><div class="fakeTop spread"><b>示例窗口</b><svg><use href="#screen"/></svg></div><div class="playarea"><h2>选择一个点</h2><p class="muted">可以试试下方的按钮</p><span>测试按钮</span></div></div>
+<div class="glass" id="glass" tabindex="0" role="application" aria-label="模拟选点。单击选取，方向键微调，回车确认，Esc 取消。"></div>
+<div class="help"><svg><use href="#aim"/></svg>单击选取位置，选点不会触发按钮<button id="exitPick">Esc 取消</button></div><div id="gx" class="guideX"></div><div id="gy" class="guideY"></div><div id="pt" class="pointer"></div><div id="tip" class="tip nums"></div></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), show=(id,v)=>$(id).hidden=!v, on=(id,fn)=>$(id).onclick=fn;
+const pad=n=>String(n).padStart(2,'0'),fmtDate=d=>[d.getFullYear(),pad(d.getMonth()+1),pad(d.getDate())].join('-'), fmtTime=d=>[d.getHours(),d.getMinutes(),d.getSeconds()].map(pad).join(':'), localDay=(n=0)=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return fmtDate(d)};
+const fields=['hh','mm','ss'].map($),sym=id=>'<svg><use href="#'+id+'"/></svg>';
+const plan={point:null,day:'',when:0,phase:'edit',platform:'mac',minimized:false,permission:true,modal:null,closed:false};
+const sample=()=>({x:960,y:615,name:'示例窗口'});
+function platform(p){plan.platform=p;$('stage').classList.toggle('win',p==='win');['win','mac'].forEach(id=>$(id).setAttribute('aria-pressed',String(p===id)))}
+function modal(title,body,ok,action,back='返回',date=false){
+ plan.modal={action,last:document.activeElement};$('panelTitle').textContent=title;$('panelBody').textContent=body;$('back').textContent=back;$('confirm').textContent=ok;show('calInput',date);show('sheet',true);$('main').inert=true;document.querySelector('.tb').inert=true;
+ if(date){$('calInput').min=localDay();$('calInput').value=plan.day;$('calInput').focus()}else $('back').focus()
+}
+function dismiss(){if(!plan.modal)return;const el=plan.modal.last;plan.modal=null;show('sheet',false);$('main').inert=false;document.querySelector('.tb').inert=false;el?.focus()}
+on('back',dismiss);on('confirm',()=>{if(!$('calInput').hidden&&(!$('calInput').value||!$('calInput').reportValidity()))return;const action=plan.modal?.action;dismiss();action?.()});
+function badge(s,tone=''){$('badge').textContent=s;$('badge').dataset.tone=tone}
+function phase(s){plan.phase=s;for(const id of ['edit','waiting','end'])show(id,id===s)}
+function clockSet(d){plan.day=fmtDate(d);[d.getHours(),d.getMinutes(),d.getSeconds()].forEach((n,i)=>fields[i].value=pad(n))}
+function nextHour(){const d=new Date();d.setHours(d.getHours()+1,0,0,0);if(d.getTime()-Date.now()<10000)d.setHours(d.getHours()+1);return d}
+function future(sec){const d=new Date(Math.floor(Date.now()/1000)*1000+sec*1000);clockSet(d)}
+let relative=false,multi=false,points=[],saved=[],oldTime=[],delayTime=['00','00','05'],index=-1,count=0,next=0;
+function changeTime(r){if(r===relative)return;const v=fields.map(f=>f.value);if(relative)delayTime=v;else oldTime=v;relative=r;fields.forEach((f,i)=>f.value=(r?delayTime:oldTime)[i]);renderEdit()}
+function mode(m){if(m===multi)return;if(m){if(plan.point)points[0]=plan.point}else plan.point=points[0]||null;multi=m;list();renderEdit()}
+function list(){const root=$('points');root.replaceChildren();points.forEach((p,i)=>{
+ const row=document.createElement('div');row.className='ptrow';const s=document.createElement('span');s.textContent=(i+1)+'  ·  X '+p.x+'   Y '+p.y;s.title=p.name;row.append(s);
+ for(const [label,fn] of [['↑',()=>{if(i)[points[i-1],points[i]]=[points[i],points[i-1]]}],['↓',()=>{if(i+1<points.length)[points[i+1],points[i]]=[points[i],points[i+1]]}],['重选',()=>{index=i;pick()}],['删除',()=>points.splice(i,1)]]){
+ const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-label',label+' 第 '+(i+1)+' 个点');b.onclick=()=>{fn();list();renderEdit()};row.append(b)}
+ root.append(row)
+});if(!points.length)root.textContent='按顺序添加至少两个位置。'}
+on('one',()=>mode(false));on('many',()=>mode(true));on('at',()=>changeTime(false));on('after',()=>changeTime(true));on('add',()=>{index=-1;pick()});$('gap').oninput=()=>renderEdit();
+function duration(){return (Number($('hh').value)*3600+Number($('mm').value)*60+Number($('ss').value))*1000}
+function current(){
+ const [a,b,c]=fields.map(f=>Number(f.value));if(fields.some((f,i)=>!/^\d{1,2}$/.test(f.value)||+f.value>(i===0?(relative?99:23):59)))return null;
+ if(relative)return duration()>0?new Date(Date.now()+duration()):null;const d=new Date(plan.day+'T'+[a,b,c].map(pad).join(':'));return Number.isFinite(+d)&&fmtDate(d)===plan.day&&d.getHours()===a&&d.getMinutes()===b&&d.getSeconds()===c?d:null
+}
+function ambiguous(d){
+ if(!d||relative)return false;
+ const alt=new Date(+d+86400000),gap=alt.getTimezoneOffset()-d.getTimezoneOffset();
+ if(gap<=0)return false;
+ const other=new Date(+d+gap*60000);
+ return fmtDate(d)===fmtDate(other)&&fmtTime(d)===fmtTime(other)
+}
+function renderEdit(){
+ const now=new Date(),d=current(),p=plan.point,t=localDay(),tm=localDay(1),custom=![t,tm].includes(plan.day);
+ for(const [id,v] of [['today',plan.day===t],['tomorrow',plan.day===tm],['custom',custom]])$(id).setAttribute('aria-pressed',String(v));
+ $('custom').querySelector('span').textContent=custom?plan.day.slice(5).replace('-','/'):'';
+ $('dtext').textContent=plan.day.replaceAll('-',' / ')+'　当地时间';$('now').textContent=fmtTime(now);
+ let error='';if(!d)error='请输入有效的 24 小时时间。';else if(ambiguous(d))error='本地时间重复，请选择其他时刻。';else if(+d<=+now)error='这个时间已经过了。';
+ for(const [id,active] of [['at',!relative],['after',relative],['one',!multi],['many',multi]])$(id).setAttribute('aria-pressed',String(active));
+ show('dates',!relative);show('target',!multi);show('multi',multi);$('timeLabel').textContent=relative?'等待时长':'执行时间';$('startLabel').textContent=relative?'开始倒计时':'开始定时';
+ if(relative){$('dtext').textContent=d?'预计 '+fmtDate(d).slice(5)+' '+fmtTime(d):'按开始后计时';if(!d)error='请设置 1 秒至 99:59:59 的时长。'}
+ if(multi&&!error){const g=Number($('gap').value);if(!Number.isInteger(g)||g<100||g>60000)error='间隔范围为 100 至 60000 毫秒。';else if(new Set(points.map(p=>p.x+','+p.y)).size!==points.length)error='点位重复，请重选或删除。'}
+ const ready=!error&&(multi?points.length>=2:p),bs=error?'请修改':ready?'已就绪':'待设置';if($('badge').textContent!==bs)badge(bs,error?'warn':ready?'ok':'');
+ const hint=error||(Date.now()-(plan.cancelTime||0)<2000?'定时已取消。你可以修改时间后重新开始。':'请保持电脑唤醒、屏幕解锁，目标位置不变。');if($('hintText').textContent!==hint)$('hintText').textContent=hint;$('hint').classList.toggle('error',!!error);
+ show('roll',!!d&&!ambiguous(d)&&+d<=+now);$('start').disabled=!ready;
+ $('target').classList.toggle('chosen',!!p);$('xy').textContent=p?'X '+p.x+'　Y '+p.y:'尚未选择';$('xy').className=p?'nums':'';
+ $('targetName').textContent=p?'显示器 1 · '+p.name:'在屏幕上选择一个点';$('pick').textContent=p?'重新选取':'选取位置';
+}
+fields.forEach((f,i)=>{
+ f.onfocus=()=>f.select();f.onclick=()=>f.select();
+ f.oninput=()=>{f.value=f.value.replace(/\D/g,'').slice(0,2);renderEdit();if(f.value.length===2&&+f.value<(i===0?(relative?100:24):60)&&i<2)fields[i+1].focus()};
+ f.onkeydown=e=>{if(['ArrowUp','ArrowDown'].includes(e.key)){e.preventDefault();const max=i===0?(relative?100:24):60;f.value=pad((Number(f.value)+(e.key==='ArrowUp'?1:-1)+max)%max);f.select();renderEdit()}};
+ f.onblur=()=>{if(f.value)f.value=pad(+f.value);renderEdit()};
+ f.onpaste=e=>{const x=e.clipboardData.getData('text').trim().match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);if(x){e.preventDefault();fields.forEach((el,j)=>el.value=pad(+(x[j+1]||0)));renderEdit()}}
+});
+function setDay(day){plan.cancelTime=0;plan.day=day;renderEdit()}
+on('today',()=>setDay(localDay()));on('tomorrow',()=>setDay(localDay(1)));on('roll',()=>setDay(localDay(1)));
+on('custom',()=>modal('选择执行日期','按这台电脑的当地时间执行一次。','确定',()=>setDay($('calInput').value),'取消',true));
+function restore(){plan.minimized=false;show('app',true);show('mini',false);if(plan.closed)reset()}
+function minimize(){plan.minimized=true;show('app',false);show('mini',true);updateMini()}
+function updateMini(){$('miniText').textContent=plan.closed?'应用已退出，没有待执行的任务。':plan.phase==='waiting'?'已最小化 · 还剩 '+$('remaining').textContent:plan.phase==='end'?$('resultTitle').textContent:'窗口已最小化';$('restore').textContent=plan.closed?'重新打开':'恢复窗口'}
+function quit(){dismiss();plan.closed=true;phase('edit');plan.when=0;plan.point=null;minimize()}
+function closeWindow(){if(plan.phase==='waiting')modal('取消定时并退出？','退出后不再执行剩余点击。要继续等待，可以保留任务并最小化窗口。','取消并退出',quit,'继续等待');else quit()}
+document.querySelectorAll('.miniWin').forEach(b=>b.onclick=minimize);document.querySelectorAll('.closeWin').forEach(b=>b.onclick=closeWindow);on('restore',restore);
+function reset(){
+ relative=multi=false;points=[];saved=[];count=0;delayTime=['00','00','05'];$('gap').value='300';list();clearTimeout(pickTimeout);dismiss();plan.closed=false;plan.cancelTime=0;plan.permission=true;plan.when=0;plan.point=null;plan.day='';phase('edit');clockSet(nextHour());restore();renderEdit();show('desktop',false);$('stage').inert=false;document.body.style.overflow='';$('scenario').value='';testView(false)
+}
+function permission(){modal('允许RadiClick使用辅助功能','请在「系统设置 → 隐私与安全性 → 辅助功能」中允许RadiClick，以便识别目标应用并发送鼠标点击。此处只演示授权流程。','模拟已授权',()=>{plan.permission=true;renderEdit()},'稍后')}
+function checkPermission(){if(plan.platform==='mac'&&!plan.permission){permission();return false}return true}
+let cx,cy,press=null,pickTimeout=0;
+function setCursor(x,y){
+ if(!$('desktop').hidden){clearTimeout(pickTimeout);pickTimeout=setTimeout(()=>finishPick(false),30000)}
+ cx=Math.round(Math.min(innerWidth-1,Math.max(0,x)));cy=Math.round(Math.min(innerHeight-1,Math.max(0,y)));
+ $('gx').style.top=cy+'px';$('gy').style.left=cx+'px';$('pt').style.left=cx+'px';$('pt').style.top=cy+'px';
+ const h=document.querySelector('.help');h.style.top=cy<95?'auto':'46px';h.style.bottom=cy<95?'24px':'auto';
+ const p=coords();$('tip').textContent='X '+p.x+'　 Y '+p.y;$('tip').style.left=Math.max(2,Math.min(innerWidth-145,cx+17))+'px';$('tip').style.top=(cy>innerHeight-52?cy-46:cy+18)+'px'
+}
+function coords(){let r=document.querySelector('.fake').getBoundingClientRect();return{x:Math.round(cx*1919/Math.max(1,innerWidth-1)),y:Math.round(cy*1079/Math.max(1,innerHeight-1)),name:cx>=r.left&&cx<r.right&&cy>=r.top&&cy<r.bottom?'示例窗口':'模拟桌面'}}
+function pick(){if(!checkPermission())return;plan.cancelTime=0;press=null;show('desktop',true);clearTimeout(pickTimeout);pickTimeout=setTimeout(()=>finishPick(false),30000);$('stage').inert=true;document.body.style.overflow='hidden';$('glass').focus();setCursor(innerWidth/2,innerHeight/2)}
+function finishPick(commit){if($('desktop').hidden)return;clearTimeout(pickTimeout);if(commit){if(multi){if(index<0)points.push(coords());else points[index]=coords();list()}else plan.point=coords()}press=null;show('desktop',false);$('stage').inert=false;document.body.style.overflow='';renderEdit();$(multi?'add':'pick').focus()}
+on('pick',pick);on('exitPick',()=>finishPick(false));$('glass').oncontextmenu=e=>e.preventDefault();
+$('glass').onpointermove=e=>setCursor(e.clientX,e.clientY);
+$('glass').onpointerdown=e=>{if(e.button!==0||!e.isPrimary)return;press=[e.clientX,e.clientY,e.pointerId];$('glass').setPointerCapture(e.pointerId);setCursor(e.clientX,e.clientY)};
+$('glass').onpointerup=e=>{if(!press||press[2]!==e.pointerId)return;const ok=Math.hypot(press[0]-e.clientX,press[1]-e.clientY)<=5;press=null;if(ok){setCursor(e.clientX,e.clientY);finishPick(true)}};
+$('glass').onpointercancel=()=>finishPick(false);addEventListener('blur',()=>{if(!$('desktop').hidden)finishPick(false)});addEventListener('resize',()=>{if(!$('desktop').hidden)finishPick(false)});
+addEventListener('keydown',e=>{
+ if(!$('desktop').hidden){if(e.key==='Escape'){e.preventDefault();finishPick(false)}else if(e.key==='Enter'&&document.activeElement===$('glass')){e.preventDefault();finishPick(true)}else if(e.key.startsWith('Arrow')){e.preventDefault();setCursor(cx+(e.key==='ArrowRight')-(e.key==='ArrowLeft'),cy+(e.key==='ArrowDown')-(e.key==='ArrowUp'))}return}
+ if(plan.modal){if(e.key==='Escape'){e.preventDefault();dismiss()}if(e.key==='Tab'){const list=[...$('sheet').querySelectorAll('button,input:not([hidden])')];let i=list.indexOf(document.activeElement);e.preventDefault();list[(i+(e.shiftKey?-1:1)+list.length)%list.length].focus()}return}
+ if(e.key==='Escape'&&plan.phase==='waiting'&&!plan.minimized){cancel();e.preventDefault()}
+});
+function summary(id){
+ const p=multi?points[0]:plan.point,d=new Date(plan.when),el=$(id);el.replaceChildren();
+ for(const [key,value] of [['执行时间',fmtDate(d)+'　'+fmtTime(d)],['点击位置',multi?points.length+' 个位置 · 间隔 '+$('gap').value+' ms':p.name+'　·　X '+p.x+'　Y '+p.y],['执行方式',multi?'按序各一次 · 已发送 '+count+' / '+points.length:'鼠标左键 · 单击一次']]){
+  const row=document.createElement('div');row.className='spread';const label=document.createElement('span');label.className='muted';label.textContent=key;const v=document.createElement('span');v.style.fontVariantNumeric='tabular-nums';v.textContent=value;row.append(label,v);el.append(row)
+ }
+}
+function arm(){renderEdit();plan.cancelTime=0;if(plan.phase!=='edit'||$('start').disabled||!checkPermission())return;const d=current();if(!d||ambiguous(d)||+d<=Date.now()){renderEdit();return}count=0;plan.when=+d;next=relative?performance.now()+duration():0;$('waitLabel').textContent=multi?'距第 1 个点还有':'距离点击还有';phase('waiting');badge('等待中','go');summary('runningInfo');tick()}
+function cancel(){if(plan.phase!=='waiting')return;if(count){end('partial');return}dismiss();phase('edit');plan.when=0;plan.cancelTime=Date.now();tick()}
+const endings={partial:['已停止','剩余点位已取消。','已停止'],
+ sent:['已发送 1 次点击','模拟任务已结束。实际使用时，请在目标应用中确认结果。','已发送'],
+ block:['未点击','所选位置已被其他窗口遮挡。请重新选取位置。','已跳过'],
+ sleep:['未点击','等待期间电脑进入休眠。已停止任务，唤醒后不会补点。','已停止'],
+ late:['已错过执行时间','超过允许的延迟，本次没有点击。请重新设置时间。','已错过'],
+ fail:['未能确认发送','系统未完整接收鼠标事件。请先检查目标应用，程序不会自动重试。','发送异常']
+};
+function end(k){
+ dismiss();const [t,r,b]=endings[k];phase('end');plan.reason=k;badge(b,k==='sent'?'ok':'warn');$('resultTitle').textContent=multi?'已发送 '+count+' / '+points.length+' 次点击':t;$('reason').textContent=r;$('sign').className='sign'+(k==='sent'?'':' warn');$('sign').innerHTML=sym(k==='sent'?'check':'info');summary('resultInfo');if(plan.minimized)updateMini()
+}
+function tick(){
+ if(plan.closed)return;
+ if(plan.phase==='waiting'){
+ const diff=(relative||count)?next-performance.now():plan.when-Date.now();if(diff<=0){if(diff< -1000){end('late');return}count++;if(!multi||count>=points.length){end('sent');return}next=performance.now()+Number($('gap').value);badge('执行中','go');$('waitLabel').textContent='距第 '+(count+1)+' 个点还有';summary('runningInfo');tick();return}
+ const s=Math.ceil(diff/1000),h=Math.floor(s/3600),d=Math.floor(h/24);$('remaining').className='bignum'+(d?' wide':'');$('remaining').textContent=(d?d+' 天 ':'')+[h%24,Math.floor(s/60)%60,s%60].map(pad).join(':');
+ }else if(plan.phase==='edit'&&!$('edit').hidden){renderEdit()}
+ if(plan.minimized)updateMini()
+}
+on('start',arm);on('cancel',e=>{if(!e||e.detail<2)cancel()});on('again',reset);on('resetbtn',reset);
+for(const os of ['mac','win'])on(os,()=>{if(plan.modal)dismiss();platform(os)});
+function demo(k){if(!k)return;reset();if(k==='permission'){platform('mac');plan.permission=false;permission();return}plan.point=sample();if(k==='past'){future(-60);renderEdit();return}future(k==='try'?5:225);renderEdit();if(k==='ready')return;if(['try','running'].includes(k)){arm();if(k==='try'){plan.when=Date.now()+5000;summary('runningInfo');tick()}return}plan.when=Date.now()-1200;end(k)}
+on('try',()=>demo('try'));$('scenario').onchange=e=>demo(e.target.value);
+function testView(v){show('test',v);show('zone',!v);show('tools',!v);$('testbtn').textContent=v?'返回原型':'点击靶场';if(!v)$('testbtn').innerHTML=sym('screen')+'点击靶场';document.querySelector('.sys').hidden=v}
+on('testbtn',()=>{if(plan.minimized)restore();if(plan.phase==='waiting'){modal('离开试跑？','进入点击靶场会结束这次模拟定时。','进入靶场',()=>{reset();testView(true)});return}testView($('test').hidden)});on('leave',()=>testView(false));
+function clearLogs(){for(const i of ['down','up','click','miss'])$(i+'N').textContent=0;$('logs').textContent='等待测试区域内的鼠标事件…'}
+on('clear',clearLogs);clearLogs();
+for(const [type,id] of [['mousedown','down'],['mouseup','up'],['click','click']])$('testarea').addEventListener(type,e=>{
+ if(e.button!==0)return;const hit=e.target===$('bull');const counter=$(id+'N');if(hit)counter.textContent=Number(counter.textContent)+1;else if(id==='click')$('missN').textContent=Number($('missN').textContent)+1;
+ const d=new Date(),line=fmtTime(d)+'.'+String(d.getMilliseconds()).padStart(3,'0')+'  '+type.padEnd(10)+'  '+(hit?'命中':'未命中按钮')+'  ('+e.screenX+', '+e.screenY+')';const el=$('logs');el.textContent=[line,...el.textContent.split('\n').filter(x=>!x.includes('等待测试'))].slice(0,30).join('\n')
+});
+platform(/Win/.test(navigator.platform)?'win':'mac');reset();setInterval(tick,60);
+</script></body></html>

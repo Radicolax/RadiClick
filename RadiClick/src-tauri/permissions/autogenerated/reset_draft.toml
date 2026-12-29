@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-reset-draft"
+description = "Enables the reset_draft command without any pre-configured scope."
+commands.allow = ["reset_draft"]
+
+[[permission]]
+identifier = "deny-reset-draft"
+description = "Denies the reset_draft command without any pre-configured scope."
+commands.deny = ["reset_draft"]

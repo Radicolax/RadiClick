@@ -1,0 +1,21 @@
+{
+  "identifier": "main",
+  "description": "Local RadiClick editor only",
+  "windows": ["main"],
+  "permissions": [
+    "core:event:allow-listen",
+    "core:event:allow-unlisten",
+    "core:window:allow-set-size",
+    "core:window:allow-inner-size",
+    "core:window:allow-scale-factor",
+    "allow-get-snapshot",
+    "allow-check-access",
+    "allow-request-access",
+    "allow-begin-pick",
+    "allow-edit-picks",
+    "allow-arm-task",
+    "allow-cancel-task",
+    "allow-reset-draft",
+    "allow-quit-task"
+  ]
+}

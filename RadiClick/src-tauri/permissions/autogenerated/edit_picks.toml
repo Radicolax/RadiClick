@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-edit-picks"
+description = "Enables the edit_picks command without any pre-configured scope."
+commands.allow = ["edit_picks"]
+
+[[permission]]
+identifier = "deny-edit-picks"
+description = "Denies the edit_picks command without any pre-configured scope."
+commands.deny = ["edit_picks"]

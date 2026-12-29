@@ -1,0 +1,11 @@
+# Automatically generated - DO NOT EDIT!
+
+[[permission]]
+identifier = "allow-begin-pick"
+description = "Enables the begin_pick command without any pre-configured scope."
+commands.allow = ["begin_pick"]
+
+[[permission]]
+identifier = "deny-begin-pick"
+description = "Denies the begin_pick command without any pre-configured scope."
+commands.deny = ["begin_pick"]

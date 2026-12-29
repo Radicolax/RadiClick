@@ -1,0 +1,33 @@
+{
+  "name": "radiclick",
+  "private": true,
+  "version": "0.3.1",
+  "description": "Scheduled screen clicker for macOS and Windows",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "test": "vitest run",
+    "tauri": "tauri",
+    "check": "npm run test && npm run build && cargo test --manifest-path src-tauri/Cargo.toml --locked"
+  },
+  "dependencies": {
+    "@tauri-apps/api": "^2",
+    "react": "^19",
+    "react-dom": "^19",
+    "lucide-react": "^0.577.0"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "@vitejs/plugin-react": "^5",
+    "typescript": "^5.9",
+    "vite": "^7",
+    "vitest": "^4",
+    "@testing-library/react": "^16",
+    "jsdom": "^27",
+    "prettier": "^3"
+  }
+}
